@@ -1,0 +1,40 @@
+techniques:
+  - technique_id: T1110
+    name: Brute Force
+    tactic: Credential Access
+    keywords:
+      - brute force
+      - failed login
+      - password spray
+      - authentication failure
+  - technique_id: T1021.002
+    name: SMB/Windows Admin Shares
+    tactic: Lateral Movement
+    keywords:
+      - smb
+      - admin$
+      - lateral movement
+      - psexec
+  - technique_id: T1059.001
+    name: PowerShell
+    tactic: Execution
+    keywords:
+      - powershell
+      - encodedcommand
+      - invoke-expression
+  - technique_id: T1071.001
+    name: Web Protocols
+    tactic: Command and Control
+    keywords:
+      - http beacon
+      - suspicious user-agent
+      - c2
+      - callback
+  - technique_id: T1041
+    name: Exfiltration Over C2 Channel
+    tactic: Exfiltration
+    keywords:
+      - data exfiltration
+      - unusual upload
+      - large outbound transfer
+

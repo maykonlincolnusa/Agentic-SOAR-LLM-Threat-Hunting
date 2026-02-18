@@ -1,0 +1,49 @@
+playbooks:
+  - playbook_id: PB-001
+    name: Credential Attack Containment
+    description: Response plan for credential compromise attempts.
+    severity: high
+    triggers:
+      techniques: [T1110]
+      tactics: [Credential Access]
+    steps:
+      - Block the source in firewall and IDS for 24h.
+      - Force password reset for targeted accounts.
+      - Validate MFA enforcement on privileged accounts.
+      - Review successful authentications after the failure spike.
+  - playbook_id: PB-002
+    name: Lateral Movement Isolation
+    description: Response plan for lateral movement activity.
+    severity: high
+    triggers:
+      techniques: [T1021.002]
+      tactics: [Lateral Movement]
+    steps:
+      - Isolate the source host via NAC/EDR.
+      - Block SMB between unauthorized segments.
+      - Collect memory and artifacts for forensics.
+      - Rotate local administrative credentials.
+  - playbook_id: PB-003
+    name: Suspicious Script Execution
+    description: Containment plan for suspicious script execution.
+    severity: medium
+    triggers:
+      techniques: [T1059.001]
+      tactics: [Execution]
+    steps:
+      - Suspend suspicious PowerShell process.
+      - Capture command line and parent process.
+      - Apply hash and signature blocking.
+      - Check endpoint persistence mechanisms.
+  - playbook_id: PB-004
+    name: C2 Investigation and Egress Control
+    description: Investigation of beaconing and possible C2 activity.
+    severity: high
+    triggers:
+      techniques: [T1071.001, T1041]
+      tactics: [Command and Control, Exfiltration]
+    steps:
+      - Block destination domains and IPs on proxy and firewall.
+      - Review possible exfiltration over HTTPS.
+      - Enable packet capture for the affected host.
+      - Escalate to the incident response team.

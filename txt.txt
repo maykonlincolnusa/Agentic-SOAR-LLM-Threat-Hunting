@@ -1,0 +1,2 @@
+﻿LangChain/LlamaIndex + MITRE ATT&CK + integration with your IDS -> autonomous agent that investigates alerts and suggests playbooks.
+Why: 2026 is the year of the "AI-native SOC". Financial and industrial organizations are hiring heavily for this.
